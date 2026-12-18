@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "./Auth.css";
 
 function Register() {
   const [name, setName] = useState("");
@@ -63,65 +64,107 @@ function Register() {
   };
 
   return (
-    <div className="auth-container">
+    <div className="auth-layout">
 
-      <div className="auth-card">
+      {/* LEFT ANIMATION SECTION */}
 
-        <h1>Code<span>Room</span></h1>
+      <div className="auth-visual">
 
-        <h2>Create Account</h2>
+        <div className="visual-overlay">
+          <h1>Code<span>Room</span></h1>
 
-        <p>Join CodeRoom and start coding together.</p>
+          <h2>Code Your Dreams.</h2>
 
-        <form onSubmit={handleRegister}>
+          <p>
+            Build Together. Learn Together.
+            Create Something Amazing.
+          </p>
 
-          <input
-            type="text"
-            placeholder="Full Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            minLength={2}
-            maxLength={50}
-            required
-          />
+          <div className="floating-code">
+            {"< / >"}
+          </div>
+        </div>
 
-          <input
-            type="email"
-            placeholder="Email Address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+        {/* LAMP STRING */}
 
-          <input
-            type="password"
-            placeholder="Password (Minimum 8 characters)"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            minLength={8}
-            required
-          />
+        <button
+          className="lamp-pull"
+          onClick={() => navigate("/login")}
+          title="Go to Login"
+        >
+          <span className="pull-string"></span>
+          <span className="pull-ball"></span>
+          <span className="pull-text">Login</span>
+        </button>
 
-          <input
-            type="password"
-            placeholder="Confirm Password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-          />
+      </div>
 
-          {error && <p className="error">{error}</p>}
+      {/* REGISTER FORM */}
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Creating Account..." : "Register"}
-          </button>
+      <div className="auth-form-section">
 
-        </form>
+        <div className="auth-card">
 
-        <p>
-          Already have an account?{" "}
-          <Link to="/login">Login</Link>
-        </p>
+          <h1>
+            Code<span>Room</span>
+          </h1>
+
+          <h2>Create Account 🚀</h2>
+
+          <p>Join CodeRoom and start coding together.</p>
+
+          <form onSubmit={handleRegister}>
+
+            <input
+              type="text"
+              placeholder="Full Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              minLength={2}
+              maxLength={50}
+              required
+            />
+
+            <input
+              type="email"
+              placeholder="Email Address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+
+            <input
+              type="password"
+              placeholder="Password (Minimum 8 characters)"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={8}
+              required
+            />
+
+            <input
+              type="password"
+              placeholder="Confirm Password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+            />
+
+            {error && <p className="error">{error}</p>}
+
+            <button type="submit" disabled={loading}>
+              {loading ? "Creating Account..." : "Create Account"}
+            </button>
+
+          </form>
+
+          <p className="auth-switch">
+            Already have an account?
+            {" "}
+            <Link to="/login">Login</Link>
+          </p>
+
+        </div>
 
       </div>
 

@@ -17,13 +17,22 @@ const errorHandler = require("./middleware/errorHandler");
 const app = express();
 const server = http.createServer(app);
 
-const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+// Allowed Frontend URLs
+const CLIENT_URL = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:5174"
+];
 
-// Middleware
+// CORS Middleware
 app.use(cors({
-    origin: CLIENT_URL
+    origin: CLIENT_URL,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    credentials: true
 }));
 
+// JSON Middleware
 app.use(express.json());
 
 // Request Logger
@@ -42,11 +51,13 @@ app.use("/api/rooms", roomRoutes);
 app.use("/api/execute", executionRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/saved-codes", savedCodeRoutes);
+
 // Socket.IO Setup
 const io = new Server(server, {
     cors: {
         origin: CLIENT_URL,
-        methods: ["GET", "POST"]
+        methods: ["GET", "POST"],
+        credentials: true
     }
 });
 
@@ -142,7 +153,6 @@ io.on("connection", (socket) => {
 
                 const users = io.sockets.adapter.rooms.get(roomId);
 
-                // Remove disconnected user from list
                 const participants = users
                     ? [...users]
                         .filter(id => id !== socket.id)
@@ -155,10 +165,10 @@ io.on("connection", (socket) => {
 
                 const remainingUsers = participants.length;
 
-                // Update participants
+                // UPDATE PARTICIPANTS
                 socket.to(roomId).emit("room-users", participants);
 
-                // Update user count
+                // UPDATE USER COUNT
                 socket.to(roomId).emit("user-count", remainingUsers);
 
                 console.log(
@@ -193,7 +203,7 @@ app.use((req, res, next) => {
 // Error Handler
 app.use(errorHandler);
 
-// Start Server
+// SERVER START
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {

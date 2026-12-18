@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "./Auth.css";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -46,45 +47,101 @@ function Login() {
   };
 
   return (
-    <div className="auth-container">
+    <div className="auth-layout">
 
-      <div className="auth-card">
+      {/* LEFT 3D IMAGE SECTION */}
 
-        <h1>Code<span>Room</span></h1>
+      <div className="auth-visual">
 
-        <h2>Welcome Back!</h2>
-        <p>Login to continue coding together.</p>
+        <div className="visual-overlay">
 
-        <form onSubmit={handleLogin}>
+          <h1>
+            Code<span>Room</span>
+          </h1>
 
-          <input
-            type="email"
-            placeholder="Enter Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+          <h2>Welcome to the Coding World!</h2>
 
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <p>
+            Code Together. Learn Together.
+            Build Something Amazing.
+          </p>
 
-          {error && <p className="error">{error}</p>}
+        </div>
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
-          </button>
+        {/* LAMP PULL STRING */}
 
-        </form>
+        <button
+          className="lamp-pull"
+          onClick={() => navigate("/register")}
+          title="Pull to Open Register"
+        >
+          <span className="pull-string"></span>
 
-        <p>
-          Don't have an account?{" "}
-          <Link to="/register">Register</Link>
-        </p>
+          <span className="pull-ball"></span>
+
+          <span className="pull-text">
+            Register
+          </span>
+        </button>
+
+      </div>
+
+      {/* RIGHT LOGIN FORM */}
+
+      <div className="auth-form-section">
+
+        <div className="auth-card">
+
+          <h1>
+            Code<span>Room</span>
+          </h1>
+
+          <h2>Welcome Back! 👋</h2>
+
+          <p>
+            Login to continue coding together.
+          </p>
+
+          <form onSubmit={handleLogin}>
+
+            <input
+              type="email"
+              placeholder="Enter Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+
+            <input
+              type="password"
+              placeholder="Enter Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+
+            {error && (
+              <p className="error">{error}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? "Logging in..." : "Login"}
+            </button>
+
+          </form>
+
+          <p className="auth-switch">
+            Don't have an account?
+            {" "}
+            <Link to="/register">
+              Register
+            </Link>
+          </p>
+
+        </div>
 
       </div>
 

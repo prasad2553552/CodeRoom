@@ -3,6 +3,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { io } from "socket.io-client";
 import Editor from "@monaco-editor/react";
+import "./Room.css";
+
 
 const SOCKET_URL = "http://localhost:5000";
 
@@ -248,7 +250,7 @@ function Room() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-gray-950 text-white room-page">
 
       {/* NAVBAR */}
       <nav className="flex justify-between items-center p-4 bg-gray-900 flex-wrap gap-3">

@@ -1,11 +1,26 @@
+
 import { useState } from "react";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useNavigate
+} from "react-router-dom";
+
 import "./App.css";
+
 import Room from "./pages/Room";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import MySavedCodes from "./pages/MySavedCodes";
+import Dashboard from "./pages/Dashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
 
+
+
+// CREATE AND JOIN ROOM PAGE
 function Home() {
+
   const [roomId, setRoomId] = useState("");
   const [createdRoomId, setCreatedRoomId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,9 +31,12 @@ function Home() {
 
   const API_URL = "http://localhost:5000/api/rooms";
 
+
   // CREATE ROOM
   const createRoom = async () => {
+
     try {
+
       setLoading(true);
       setError("");
       setSuccess("");
@@ -34,30 +52,48 @@ function Home() {
         throw new Error(data.message || "Room creation failed");
       }
 
-      // Store Room ID instead of navigating
       setCreatedRoomId(data.room.roomId);
-      setSuccess("Room created successfully! Share this ID with your friends.");
+
+      setSuccess(
+        "Room created successfully! Share this ID with your friends."
+      );
 
     } catch (error) {
+
       setError(error.message);
+
     } finally {
+
       setLoading(false);
+
     }
+
   };
+
 
   // COPY ROOM ID
   const copyRoomId = async () => {
+
     try {
+
       await navigator.clipboard.writeText(createdRoomId);
+
       setSuccess("Room ID copied successfully!");
+
     } catch {
-      setError("Unable to copy Room ID. Please copy it manually.");
+
+      setError("Unable to copy Room ID.");
+
     }
+
   };
+
 
   // JOIN ROOM
   const joinRoom = async () => {
+
     try {
+
       if (!roomId.trim()) {
         setError("Please enter Room ID");
         return;
@@ -80,48 +116,77 @@ function Home() {
       navigate(`/room/${data.room.roomId}`);
 
     } catch (error) {
+
       setError(error.message);
+
     } finally {
+
       setLoading(false);
+
     }
+
   };
+
 
   // ENTER CREATED ROOM
   const enterCreatedRoom = () => {
+
     if (createdRoomId) {
       navigate(`/room/${createdRoomId}`);
     }
+
   };
 
+
   return (
+
     <div className="app">
 
       <header className="navbar">
-        <h1>Code<span>Room</span></h1>
+
+        <h1>
+          Code<span>Room</span>
+        </h1>
+
         <p>Real-Time Collaborative Code Editor</p>
+
       </header>
+
 
       <main className="container">
 
         <div className="welcome">
+
           <h2>Welcome to CodeRoom 🚀</h2>
+
           <p>
             Code Together. Learn Together.
             Build Together.
           </p>
+
         </div>
+
 
         {/* CREATE ROOM */}
 
         <div className="room-card">
-          <h2>Create New Room</h2>
-          <p>Start a new coding session with your friends.</p>
 
-          <button onClick={createRoom} disabled={loading}>
+          <h2>Create New Room</h2>
+
+          <p>
+            Start a new coding session with your friends.
+          </p>
+
+          <button
+            onClick={createRoom}
+            disabled={loading}
+          >
             {loading ? "Creating..." : "Create Room"}
           </button>
 
+
           {createdRoomId && (
+
             <div className="created-room">
 
               <h3>Your Room ID</h3>
@@ -139,14 +204,21 @@ function Home() {
               </button>
 
             </div>
+
           )}
+
         </div>
+
 
         {/* JOIN ROOM */}
 
         <div className="room-card">
+
           <h2>Join Existing Room</h2>
-          <p>Enter your Room ID to join a coding session.</p>
+
+          <p>
+            Enter your Room ID to join a coding session.
+          </p>
 
           <input
             type="text"
@@ -158,47 +230,77 @@ function Home() {
             }}
           />
 
-          <button onClick={joinRoom} disabled={loading}>
+          <button
+            onClick={joinRoom}
+            disabled={loading}
+          >
             {loading ? "Joining..." : "Join Room"}
           </button>
+
         </div>
 
-        {error && <div className="error">{error}</div>}
 
-        {success && <div className="success">{success}</div>}
+        {error && (
+          <div className="error">{error}</div>
+        )}
+
+        {success && (
+          <div className="success">{success}</div>
+        )}
 
       </main>
+
 
       <footer>
         <p>© 2026 CodeRoom | Built with MERN Stack</p>
       </footer>
 
     </div>
+
   );
+
 }
 
+
+// MAIN APP
 function App() {
+
   return (
+
     <BrowserRouter>
-      <Routes>
 
-        {/* Website Open = Login */}
-        <Route path="/" element={<Login />} />
+  <Routes>
 
-        <Route path="/login" element={<Login />} />
+    {/* PUBLIC ROUTES */}
 
-        {/* Register */}
-        <Route path="/register" element={<Register />} />
+    <Route path="/" element={<Login />} />
 
-        {/* Home */}
-        <Route path="/home" element={<Home />} />
+    <Route path="/login" element={<Login />} />
 
-        {/* Coding Room */}
-        <Route path="/room/:roomId" element={<Room />} />
+    <Route path="/register" element={<Register />} />
 
-      </Routes>
-    </BrowserRouter>
+
+    {/* PROTECTED ROUTES */}
+
+    <Route element={<ProtectedRoute />}>
+
+      <Route path="/home" element={<Dashboard />} />
+
+      <Route path="/create-room" element={<Home />} />
+
+      <Route path="/join-room" element={<Home />} />
+
+      <Route path="/saved-codes" element={<MySavedCodes />} />
+
+      <Route path="/room/:roomId" element={<Room />} />
+
+    </Route>
+
+  </Routes>
+
+</BrowserRouter>
   );
+
 }
 
 export default App;
